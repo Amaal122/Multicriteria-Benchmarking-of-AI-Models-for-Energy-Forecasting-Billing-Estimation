@@ -7,8 +7,7 @@ venv/
 # Locally vendored packages are reproducible from requirements.txt
 **/vendor/
 
-# Data and generated tabular outputs stay local and are not published to GitHub
-*.csv
+# Spreadsheet workbooks remain local; CSV project inputs and outputs are tracked with Git LFS.
 *.xlsx
 
 # Generated HTML dashboards embed derived chart data

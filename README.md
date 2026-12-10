@@ -13,7 +13,7 @@ Projet de prévision de la consommation électrique à 15 minutes, comparaison m
 7. `PHASE2_ETAPE7_SYNTHESE` — synthèse finale.
 8. `PHASE2_ETAPE8_DASHBOARD` — tableau de bord Python local.
 
-Les bilans et scripts détaillés se trouvent dans le dossier de chaque étape. Les fichiers de données et les tableaux de résultats CSV/XLSX restent locaux et ne sont pas publiés dans ce dépôt.
+Les bilans et scripts détaillés se trouvent dans le dossier de chaque étape. Tous les CSV du projet sont publiés avec Git LFS. Les classeurs Excel, les bibliothèques locales `vendor/` et les fichiers Python compilés restent exclus.
 
 ## Démarrer le tableau de bord
 
@@ -27,7 +27,7 @@ Le navigateur s'ouvre sur `http://127.0.0.1:8765`. Le tableau de bord lit les r�
 
 ## Reproduire le benchmark
 
-Installer les dépendances listées dans `PHASE2_ETAPE4_RANDOM_FOREST/requirements.txt`, puis lancer `benchmark_modeles.py`. Les CSV/XLSX d'entrée et de sortie doivent être présents localement ; ils ne sont pas inclus dans le dépôt. Les bibliothèques locales `vendor/` et les fichiers Python compilés sont exclus.
+Installer Git LFS et les dépendances listées dans `PHASE2_ETAPE4_RANDOM_FOREST/requirements.txt`, puis lancer `benchmark_modeles.py`. Les CSV suivis par Git LFS sont récupérés au clonage si Git LFS est activé. Les classeurs Excel, `vendor/` et les fichiers Python compilés sont exclus.
 
 ## Interprétation
 
