@@ -1,0 +1,15 @@
+{
+  "source": "Facture STEG moyenne tension 09/2026, fournie par l’utilisatrice",
+  "tarif_energie_tnd_kwh": "0.291",
+  "bonification_tnd_kwh": "0.00582",
+  "prime_puissance_tnd_mois": "3000.000",
+  "tva": "0.19",
+  "municipal_tnd_kwh": "0.010",
+  "rti_tnd_mois": "3.500",
+  "puissance_souscrite_kw": "600",
+  "puissance_max_facture_kw": "358",
+  "cos_phi_facture": "0.94",
+  "coefficient_K_facture": "0.0200",
+  "regle_penalite_facteur_puissance": "non modélisée : formule absente de la facture",
+  "grille_horaires": "non modélisée : facture exemple ne détaille pas les kWh par plage"
+}

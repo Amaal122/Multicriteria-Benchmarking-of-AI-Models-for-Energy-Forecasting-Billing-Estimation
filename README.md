@@ -1,0 +1,34 @@
+# Smart Grid — Projet 2
+
+Projet de prévision de la consommation électrique à 15 minutes, comparaison multicritère de modèles et simulation indicative de factures mensuelles.
+
+## Parcours du projet
+
+1. `PHASE2_ETAPE1_TRAITEMENT` — régularisation et préparation des données.
+2. `PHASE2_ETAPE2_ANALYSE` — analyse exploratoire et visualisations.
+3. `PHASE2_ETAPE3_VARIABLES` — variables explicatives et jeu supervisé.
+4. `PHASE2_ETAPE4_RANDOM_FOREST` — benchmark Python de plusieurs modèles.
+5. `PHASE2_ETAPE5_FACTURATION` — reconstitution de la facture exemple et simulations mensuelles.
+6. `PHASE2_ETAPE6_EVALUATION` — classement multicritère sur validation et scores finaux sur test.
+7. `PHASE2_ETAPE7_SYNTHESE` — synthèse finale.
+8. `PHASE2_ETAPE8_DASHBOARD` — tableau de bord Python local.
+
+Les bilans et scripts détaillés se trouvent dans le dossier de chaque étape. Les fichiers de données et les tableaux de résultats CSV/XLSX restent locaux et ne sont pas publiés dans ce dépôt.
+
+## Démarrer le tableau de bord
+
+Avec Python 3.11, depuis la racine du projet :
+
+```powershell
+python PHASE2_ETAPE8_DASHBOARD\dashboard.py
+```
+
+Le navigateur s'ouvre sur `http://127.0.0.1:8765`. Le tableau de bord lit les résultats d'étapes présents localement et utilise la bibliothèque standard Python.
+
+## Reproduire le benchmark
+
+Installer les dépendances listées dans `PHASE2_ETAPE4_RANDOM_FOREST/requirements.txt`, puis lancer `benchmark_modeles.py`. Les CSV/XLSX d'entrée et de sortie doivent être présents localement ; ils ne sont pas inclus dans le dépôt. Les bibliothèques locales `vendor/` et les fichiers Python compilés sont exclus.
+
+## Interprétation
+
+Le tarif de facturation est un scénario fixe simplifié, calibré à partir d'une facture exemple. Il ne représente pas le barème STEG complet et ne constitue pas un calcul réglementaire de facture. Le benchmark concerne un compteur agrégé et un horizon de 15 minutes ; consulter les bilans d'étape pour les limites et les détails de validation.

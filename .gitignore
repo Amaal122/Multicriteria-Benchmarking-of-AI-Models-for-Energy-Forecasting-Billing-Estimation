@@ -1,0 +1,22 @@
+# Local Python environments and bytecode
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+
+# Locally vendored packages are reproducible from requirements.txt
+**/vendor/
+
+# Data and generated tabular outputs stay local and are not published to GitHub
+*.csv
+*.xlsx
+
+# Generated HTML dashboards embed derived chart data
+PHASE1_RESULTATS/tableau_de_bord.html
+PHASE2_ETAPE2_ANALYSE/visualisations*.html
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
