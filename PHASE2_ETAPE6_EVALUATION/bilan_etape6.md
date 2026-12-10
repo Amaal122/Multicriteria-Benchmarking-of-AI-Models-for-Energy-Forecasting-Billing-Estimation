@@ -10,23 +10,23 @@ Le score combine des rangs normalisés (0 = meilleur modèle observé sur le cri
 
 | Rang | Modèle | Score global (plus bas = meilleur) | MAE facture validation (TND) | Temps moyen apprentissage (s) | Paramètres proxy |
 |---:|---|---:|---:|---:|---:|
-| 1 | HistGradientBoosting | 0,370 | 73,389 | 2,84 | 6 100 |
-| 2 | RandomForest | 0,381 | 99,499 | 32,92 | 976 978 |
-| 3 | XGBoost | 0,464 | 97,198 | 3,60 | 13 702 |
+| 1 | HistGradientBoosting | 0,370 | 73,389 | 1,61 | 6 100 |
+| 2 | RandomForest | 0,381 | 99,499 | 20,67 | 976 978 |
+| 3 | XGBoost | 0,464 | 97,198 | 2,67 | 13 702 |
 | 4 | Persistance | 0,475 | 2,017 | 0,00 | 0 |
-| 5 | LightGBM | 0,509 | 112,027 | 2,87 | 7 320 |
-| 6 | ExtraTrees | 0,555 | 123,426 | 11,36 | 1 556 058 |
-| 7 | SVR_RBF_2000 | 0,619 | 72,856 | 1,15 | 49 657 |
+| 5 | LightGBM | 0,509 | 112,027 | 1,72 | 7 320 |
+| 6 | ExtraTrees | 0,555 | 123,426 | 7,83 | 1 556 058 |
+| 7 | SVR_RBF_2000 | 0,619 | 72,856 | 0,96 | 49 657 |
 | 8 | Persistance_24h | 0,628 | 206,153 | 0,00 | 0 |
 
 ### Modèle choisi par cible
 
 | Cible | Choix multicritère sur validation | Score MAE (validation) | Score test (information finale) |
 |---|---|---:|---:|
-| Énergie active (kWh) | ExtraTrees | MAE 0,720 | MAE 1,327 ; R² 0,953 |
-| Énergie réactive (kvarh) | LightGBM | MAE 0,311 | MAE 0,615 ; R² 0,906 |
-| Puissance active maximale (kW) | HistGradientBoosting | MAE 1,313 | MAE 1,689 ; R² 0,994 |
-| Puissance apparente maximale (kVA) | ExtraTrees | MAE 1,824 | MAE 2,146 ; R² 0,992 |
+| Énergie active (kWh) | ExtraTrees | MAE 0,720 | MAE 1,624 ; R² 0,933 |
+| Énergie réactive (kvarh) | LightGBM | MAE 0,311 | MAE 0,944 ; R² 0,870 |
+| Puissance active maximale (kW) | HistGradientBoosting | MAE 1,313 | MAE 2,036 ; R² 0,987 |
+| Puissance apparente maximale (kVA) | ExtraTrees | MAE 1,824 | MAE 2,423 ; R² 0,988 |
 
 ## Tableau détaillé par cible (validation)
 
@@ -86,7 +86,7 @@ Le score combine des rangs normalisés (0 = meilleur modèle observé sur le cri
 
 Le classement global retient **HistGradientBoosting** avec les poids annoncés. Les meilleurs modèles ne sont pas identiques pour toutes les grandeurs ; le choix par cible est listé ci-dessus. La prévision active à 15 minutes et l’erreur de facture mensuelle mesurent des objectifs différents, ce qui explique qu’un modèle de persistance puisse mieux préserver un total mensuel.
 
-Sur le segment test, le modèle global choisi a une MAE de facture de **140,408 TND** sur **5** mois complets comparables. Ce résultat reste dans le scénario tarifaire simplifié de l’étape 5.
+Sur le segment test, le modèle global choisi a une MAE de facture de **211,017 TND** sur **13** mois complets comparables. Ce résultat reste dans le scénario tarifaire simplifié de l’étape 5.
 
 ## Complexité et limites
 

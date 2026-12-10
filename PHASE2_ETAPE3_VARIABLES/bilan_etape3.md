@@ -10,9 +10,9 @@ Les retards sont pris sur la grille régulière de 15 minutes ; les grands trous
 
 ## Résultat
 
-- Exemples supervisés complets : **117 246**.
-- Exemples écartés pour historique incomplet : **11 474**.
-- Exemples écartés pour au moins une cible manquante : **16**.
+- Exemples supervisés complets : **147 000**.
+- Exemples écartés pour historique incomplet : **10 789**.
+- Exemples écartés pour au moins une cible manquante : **35**.
 - Doublons ignorés : **0**.
 
 ## Fichiers produits

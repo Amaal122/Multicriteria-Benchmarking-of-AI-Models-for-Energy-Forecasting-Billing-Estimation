@@ -9,16 +9,16 @@
 
 ## Résultat
 
-- Horodatages source valides : **122 981**
+- Horodatages source valides : **153 797**
 - Doublons écartés : **0** ; horodatages invalides : **0**
-- Période : **2022-06-01 00:00** à **2026-02-01 00:00**
-- Créneaux réguliers attendus : **128 737** ; créneaux absents ajoutés : **5 756**
+- Période : **2022-06-01 00:00** à **2026-12-01 00:00**
+- Créneaux réguliers attendus : **157 825** ; créneaux absents ajoutés : **4 028**
 
 | Grandeur | Présentes | Manquantes |
 |---|---:|---:|
-| Énergie active (kWh) | 120 154 | 8 583 |
-| Énergie réactive (kvarh) | 120 154 | 8 583 |
-| Puissance active maximale (kW) | 120 188 | 8 549 |
-| Puissance apparente maximale (kVA) | 120 188 | 8 549 |
+| Énergie active (kWh) | 150 643 | 7 182 |
+| Énergie réactive (kvarh) | 150 643 | 7 182 |
+| Puissance active maximale (kW) | 150 708 | 7 117 |
+| Puissance apparente maximale (kVA) | 150 708 | 7 117 |
 
 Fichier obtenu : `donnees_preparees_15min.csv`.

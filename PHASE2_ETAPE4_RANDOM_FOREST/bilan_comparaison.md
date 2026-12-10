@@ -6,7 +6,7 @@ Comparaison Python avec scikit-learn : deux références temporelles, Random For
 
 - Entraînement jusqu’au 31 décembre 2024 : **82 975** lignes.
 - Validation du 1er janvier au 30 juin 2025 : **17 347** lignes.
-- Test après le 30 juin 2025 : **16 924** lignes.
+- Test après le 30 juin 2025 : **46 678** lignes.
 - Horizon : 15 minutes. Le test est gardé à part pour l’évaluation finale.
 
 ## Modèles

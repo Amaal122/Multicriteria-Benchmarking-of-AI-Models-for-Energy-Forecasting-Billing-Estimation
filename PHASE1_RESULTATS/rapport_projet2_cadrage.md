@@ -8,19 +8,19 @@ Le projet 1 du PDF est un autre sujet : il traite du regroupement non supervisé
 
 ## 2. Données effectivement disponibles
 
-Le dossier fourni contient les exports du concentrateur SInERT et les résultats préparés de la phase 1. Le rapport de phase 1 indique 670 fichiers CSV, 122 981 horodatages uniques après dédoublonnage, une cadence attendue de 15 minutes et une période du 1er juin 2022 au 1er février 2026. La série utilisée est celle du compteur principal `EM_VIRTUAL`.
+Le dossier fourni contient les exports du concentrateur SInERT et les résultats préparés de la phase 1. Le nouveau rapport de phase 1 indique 817 fichiers CSV, 153 797 horodatages uniques après dédoublonnage, une cadence attendue de 15 minutes et une période du 1er juin 2022 au 1er décembre 2026. La série utilisée est celle du compteur principal `EM_VIRTUAL`.
 
 Les quatre sorties électriques disponibles sont l'énergie active (kWh), l'énergie réactive (kvarh), la puissance active maximale (kW) et la puissance apparente maximale (kVA). La série préparée contient aussi des variables calendaires cycliques et un indicateur de week-end. Les fichiers de phase 1 sont dans `PHASE1_RESULTATS/`.
 
 **Limite de portée à annoncer dans le rapport et à l'oral :** les données locales ne contiennent pas une série distincte pour chacun des 168 consommateurs du jeu de données London mentionné dans le PDF. Elles décrivent un compteur principal agrégé. On peut donc entraîner et comparer des modèles pour ce compteur, mais pas conclure sur la précision « sur l'ensemble des compteurs », comparer des clients, ni valider une segmentation client à partir de ce dossier seul.
 
-La série comporte des manquants, notamment 2 827 intervalles pour l'énergie active après l'imputation limitée décrite en phase 1. Les manquants longs ne doivent pas être artificiellement remplis pour fabriquer une vérité terrain. Les évaluations doivent porter uniquement sur les observations réelles valides dans la période de test.
+La série comporte des manquants, notamment 3 154 intervalles d'énergie active après l'imputation limitée des trous courts décrite en phase 1. Les manquants longs ne doivent pas être artificiellement remplis pour fabriquer une vérité terrain. Les évaluations portent uniquement sur les observations réelles valides dans la période de test.
 
 ### Vérification effectuée avant le benchmark
 
-Le fichier `serie_15min_nettoyee.csv` a été contrôlé : les quatre colonnes cibles sont présentes, il contient 122 981 horodatages uniques, du 1er juin 2022 au 1er février 2026, sans doublon. Sur la grille de 15 minutes attendue entre ces bornes (128 737 créneaux), 5 756 horodatages sont absents. Quatre coupures longues ressortent : 29–30 avril 2023, 1–17 novembre 2023, 19 novembre–1er décembre 2023 et 1er août–1er septembre 2025. Elles doivent rester des trous, pas être traitées comme des pas consécutifs.
+Le fichier `serie_15min_nettoyee.csv` a été régénéré : les quatre colonnes cibles sont présentes, avec 153 797 horodatages uniques du 1er juin 2022 au 1er décembre 2026. Sur la grille de 15 minutes attendue (157 825 créneaux), 4 028 horodatages sont absents. Ces coupures restent des trous et ne sont pas traitées comme des pas consécutifs.
 
-Après reconstitution de la grille régulière et exigence de valeurs réelles pour les quatre cibles et les retards utilisés, le nombre de lignes directement exploitables pour le premier modèle est estimé à **82 964** en entraînement, **17 346** en validation et **16 920** en test. Le script reindexe explicitement la série à 15 minutes avant de calculer les retards afin qu'un retard de 96 signifie exactement 24 heures, même en présence de coupures. Les lignes dont une entrée ou une cible requise manque sont exclues.
+Après reconstitution de la grille régulière et exigence de valeurs réelles pour les quatre cibles et les retards utilisés, le jeu supervisé contient 147 000 exemples : **82 975** en entraînement, **17 347** en validation et **46 678** en test. Le script reindexe explicitement la série à 15 minutes avant de calculer les retards afin qu'un retard de 96 signifie exactement 24 heures, même en présence de coupures. Les lignes dont une entrée ou une cible requise manque sont exclues.
 
 ## 3. Problème de prédiction retenu
 
@@ -54,7 +54,7 @@ Il n'est pas nécessaire d'entraîner chaque variante dès le premier passage. L
 
 ## 5. Découpage sans fuite temporelle
 
-Ne pas mélanger aléatoirement les lignes. Utiliser un découpage chronologique, par exemple : entraînement jusqu'au 31 décembre 2024, validation du 1er janvier au 30 juin 2025, test du 1er juillet 2025 au 31 janvier 2026. Ajuster ces dates si les contrôles de complétude montrent qu'une période est insuffisante, puis consigner le découpage final avant de comparer les modèles.
+Ne pas mélanger aléatoirement les lignes. Le benchmark recalculé utilise un découpage chronologique : entraînement jusqu'au 31 décembre 2024, validation du 1er janvier au 30 juin 2025 et test à partir du 1er juillet 2025 jusqu'à la fin des données disponibles (1er décembre 2026). Le test reste réservé à l'évaluation finale.
 
 Les hyperparamètres se choisissent sur validation. Le test final est utilisé une seule fois pour le classement final. Toute fenêtre contenant une cible absente ou une entrée requise manquante est exclue, plutôt que complétée à partir du futur. Une analyse complémentaire peut mesurer la robustesse sur plusieurs origines temporelles (validation glissante).
 

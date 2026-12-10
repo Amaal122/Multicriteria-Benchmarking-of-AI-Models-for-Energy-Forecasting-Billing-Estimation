@@ -133,7 +133,7 @@ Les lignes reconstituées reproduisent le montant imprimé à l’arrondi près.
 
 Le même barème **simplifié et fixe** (0,291 TND/kWh) est appliqué aux consommations actives réelles et prédites sur validation et test. Les prévisions proviennent des résultats étape 4. Les kWh mensuels sont estimés à partir des intervalles évalués ; les mois où la couverture est inférieure à {COMPLETE_COVERAGE:.0%} sont marqués insuffisants et exclus du classement d’erreur financière. La mise à l’échelle vers le mois complet suppose que les mesures manquantes ont une consommation moyenne comparable aux mesures disponibles. Les modèles se choisissent sur validation ; le test reste l’évaluation finale.
 
-La facture de septembre 2026 sert à calibrer la formule mais **n’est pas une observation du test** : la série du projet s’arrête en février 2026. La comparaison test n’est donc pas une validation sur cette facture.
+La facture de septembre 2026 sert à calibrer la formule et son mois se trouve dans la période de données du nouveau jeu. Elle ne constitue toutefois pas une validation indépendante : les paramètres tarifaires ont été relevés sur cette même facture, et le scénario reste simplifié.
 
 ### Erreur des factures mensuelles simulées
 

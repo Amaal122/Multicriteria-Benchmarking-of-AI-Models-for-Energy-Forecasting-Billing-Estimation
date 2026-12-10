@@ -4,25 +4,25 @@ Analyse du compteur agrégé `EM_VIRTUAL` à partir des données traitées à l�
 
 ## Résumé
 
-- Créneaux sur la grille : **128 737**
-- Énergie active valide : **120 154** intervalles ; moyenne **15,120 kWh/15 min**, médiane **12,600**, P95 **32,700**.
-- Puissance moyenne (champ de la source) : **60,481 kW**.
-- Pointe active observée : **290,25 kW**, le **2025-09-01T14:30:00**.
-- Jours avec 96 valeurs d’énergie : **1 239 / 1 342**.
-- Puissance moyenne semaine : **64,46 kW** ; week-end : **50,48 kW**.
-- Profil horaire moyen : maximum à **11 h (76,23 kW)**, minimum à **04 h (48,67 kW)**.
-- Saison la plus élevée : **Ete (86,92 kW)** ; plus basse : **Printemps (37,64 kW)**.
+- Créneaux sur la grille : **157 825**
+- Énergie active valide : **150 643** intervalles ; moyenne **15,863 kWh/15 min**, médiane **13,400**, P95 **33,900**.
+- Puissance moyenne (champ de la source) : **63,453 kW**.
+- Pointe active observée : **332,14 kW**, le **2026-06-06T10:45:00**.
+- Jours avec 96 valeurs d’énergie : **1 536 / 1 645**.
+- Puissance moyenne semaine : **67,57 kW** ; week-end : **53,17 kW**.
+- Profil horaire moyen : maximum à **11 h (79,36 kW)**, minimum à **04 h (51,57 kW)**.
+- Saison la plus élevée : **Ete (87,77 kW)** ; plus basse : **Hiver (39,91 kW)**.
 
 ## Valeurs manquantes
 
 | Grandeur | Manquantes |
 |---|---:|
-| Énergie active (kWh) | 8 583 |
-| Énergie réactive (kvarh) | 8 583 |
-| Puissance active maximale (kW) | 8 549 |
-| Puissance apparente maximale (kVA) | 8 549 |
+| Énergie active (kWh) | 7 182 |
+| Énergie réactive (kvarh) | 7 182 |
+| Puissance active maximale (kW) | 7 117 |
+| Puissance apparente maximale (kVA) | 7 117 |
 
-Les comparaisons de périodes doivent être lues avec leur nombre de mesures valides. À titre d’exemple, août 2025 ne contient qu’une mesure d’énergie ; son total n’est pas un mois représentatif.
+Les comparaisons de périodes doivent être lues avec leur nombre de mesures valides ; les mois incomplets ne sont pas directement comparables aux mois complets.
 
 ## Fichiers de résultats
 
