@@ -26,7 +26,11 @@ Les lignes reconstituées reproduisent le montant imprimé à l’arrondi près.
 
 Le même barème **simplifié et fixe** (0,291 TND/kWh) est appliqué aux consommations actives réelles et prédites sur validation et test. Les prévisions proviennent des résultats étape 4. Les kWh mensuels sont estimés à partir des intervalles évalués ; les mois où la couverture est inférieure à 95% sont marqués insuffisants et exclus du classement d’erreur financière. La mise à l’échelle vers le mois complet suppose que les mesures manquantes ont une consommation moyenne comparable aux mesures disponibles. Les modèles se choisissent sur validation ; le test reste l’évaluation finale.
 
+<<<<<<< HEAD
 La facture de septembre 2026 sert à calibrer la formule mais **n’est pas une facture de référence utilisée pour l’évaluation**. Les intervalles de compteur du test couvrent septembre 2026, mais ne représentent pas cette pièce de facturation ; la comparaison reste une simulation simplifiée.
+=======
+La facture de septembre 2026 sert à calibrer la formule et son mois se trouve dans la période de données du nouveau jeu. Elle ne constitue toutefois pas une validation indépendante : les paramètres tarifaires ont été relevés sur cette même facture, et le scénario reste simplifié.
+>>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 ### Erreur des factures mensuelles simulées
 
@@ -49,6 +53,7 @@ Résultats test après ce choix, pour information :
 
 | Modèle | Mois complets | MAE (TND) | RMSE (TND) | WAPE |
 |---|---:|---:|---:|---:|
+<<<<<<< HEAD
 | Persistance | 15 | 4,023 | 6,168 | 0,02 % |
 | Ridge | 15 | 73,387 | 84,063 | 0,34 % |
 | RandomForest | 15 | 169,795 | 239,805 | 0,79 % |
@@ -59,6 +64,16 @@ Résultats test après ce choix, pour information :
 | SVR_RBF_2000 | 15 | 216,594 | 359,277 | 1,01 % |
 | Persistance_24h | 15 | 254,716 | 327,748 | 1,19 % |
 | MLP | 15 | 455,358 | 561,161 | 2,12 % |
+=======
+| Persistance | 13 | 3,808 | 5,932 | 0,02 % |
+| RandomForest | 13 | 208,324 | 290,409 | 0,99 % |
+| HistGradientBoosting | 13 | 211,017 | 312,026 | 1,00 % |
+| LightGBM | 13 | 217,983 | 315,785 | 1,03 % |
+| XGBoost | 13 | 222,271 | 308,986 | 1,05 % |
+| ExtraTrees | 13 | 227,228 | 337,247 | 1,08 % |
+| Persistance_24h | 13 | 263,020 | 341,765 | 1,25 % |
+| SVR_RBF_2000 | 13 | 344,642 | 516,352 | 1,63 % |
+>>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 La persistance peut mieux préserver la somme mensuelle même si un modèle d’arbres a une MAE plus basse sur chaque intervalle de 15 minutes. L’agrégation de facturation évalue donc une autre qualité du modèle que l’erreur ponctuelle.
 

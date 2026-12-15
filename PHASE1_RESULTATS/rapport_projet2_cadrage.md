@@ -8,12 +8,17 @@ Le projet 1 du PDF est un autre sujet : il traite du regroupement non supervisé
 
 ## 2. Données effectivement disponibles
 
+<<<<<<< HEAD
 Le dossier fourni contient les exports du concentrateur SInERT et les résultats préparés de la phase 1. La consolidation actuelle utilise 817 fichiers CSV et 21 classeurs Excel : 158 662 lignes lues, 157 730 horodatages uniques après dédoublonnage et une cadence attendue de 15 minutes. La dernière mesure valide date du 30 novembre 2026 à 23:45 ; l'horodatage de bordure au 1er décembre est vide. La série utilisée est celle du compteur principal `EM_VIRTUAL`.
+=======
+Le dossier fourni contient les exports du concentrateur SInERT et les résultats préparés de la phase 1. Le nouveau rapport de phase 1 indique 817 fichiers CSV, 153 797 horodatages uniques après dédoublonnage, une cadence attendue de 15 minutes et une période du 1er juin 2022 au 1er décembre 2026. La série utilisée est celle du compteur principal `EM_VIRTUAL`.
+>>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 Les quatre sorties électriques disponibles sont l'énergie active (kWh), l'énergie réactive (kvarh), la puissance active maximale (kW) et la puissance apparente maximale (kVA). La série préparée contient aussi des variables calendaires cycliques et un indicateur de week-end. Les fichiers de phase 1 sont dans `PHASE1_RESULTATS/`.
 
 **Limite de portée à annoncer dans le rapport et à l'oral :** les données locales ne contiennent pas une série distincte pour chacun des 168 consommateurs du jeu de données London mentionné dans le PDF. Elles décrivent un compteur principal agrégé. On peut donc entraîner et comparer des modèles pour ce compteur, mais pas conclure sur la précision « sur l'ensemble des compteurs », comparer des clients, ni valider une segmentation client à partir de ce dossier seul.
 
+<<<<<<< HEAD
 La série comporte des manquants, notamment 3 249 créneaux d'énergie active dans la grille préparée après l'imputation limitée décrite en phase 1. Les manquants longs ne doivent pas être artificiellement remplis pour fabriquer une vérité terrain. Les évaluations doivent porter uniquement sur les observations réelles valides dans la période de test.
 
 ### Vérification effectuée avant le benchmark
@@ -21,6 +26,15 @@ La série comporte des manquants, notamment 3 249 créneaux d'énergie active da
 Le fichier `serie_15min_nettoyee.csv` a été contrôlé : les quatre colonnes cibles sont présentes, il contient 157 730 horodatages uniques du 1er juin 2022 au 30 novembre 2026 à 23:45, sans doublon. Sur la grille de 15 minutes attendue (157 825 créneaux), 95 horodatages source sont absents ; certaines mesures de champs restent également manquantes.
 
 Après reconstitution de la grille régulière et exigence de valeurs réelles pour les quatre cibles et les retards utilisés, le jeu supervisé final contient **152 447** exemples et 27 variables explicatives : **86 527** en entraînement, **17 347** en validation et **48 573** en test. Le découpage est chronologique, avec test du 1er juillet 2025 au 30 novembre 2026. Les lignes dont une entrée ou une cible requise manque sont exclues.
+=======
+La série comporte des manquants, notamment 3 154 intervalles d'énergie active après l'imputation limitée des trous courts décrite en phase 1. Les manquants longs ne doivent pas être artificiellement remplis pour fabriquer une vérité terrain. Les évaluations portent uniquement sur les observations réelles valides dans la période de test.
+
+### Vérification effectuée avant le benchmark
+
+Le fichier `serie_15min_nettoyee.csv` a été régénéré : les quatre colonnes cibles sont présentes, avec 153 797 horodatages uniques du 1er juin 2022 au 1er décembre 2026. Sur la grille de 15 minutes attendue (157 825 créneaux), 4 028 horodatages sont absents. Ces coupures restent des trous et ne sont pas traitées comme des pas consécutifs.
+
+Après reconstitution de la grille régulière et exigence de valeurs réelles pour les quatre cibles et les retards utilisés, le jeu supervisé contient 147 000 exemples : **82 975** en entraînement, **17 347** en validation et **46 678** en test. Le script reindexe explicitement la série à 15 minutes avant de calculer les retards afin qu'un retard de 96 signifie exactement 24 heures, même en présence de coupures. Les lignes dont une entrée ou une cible requise manque sont exclues.
+>>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 ## 3. Problème de prédiction retenu
 
@@ -54,7 +68,11 @@ Le benchmark existant couvre les deux références, Ridge, MLP, SVR, Random Fore
 
 ## 5. Découpage sans fuite temporelle
 
+<<<<<<< HEAD
 Ne pas mélanger aléatoirement les lignes. Le découpage retenu est chronologique : entraînement jusqu'au 31 décembre 2024, validation du 1er janvier au 30 juin 2025, test après le 30 juin 2025 et jusqu'au 30 novembre 2026. Le test étendu contient 48 573 exemples ; ses dates restent séparées de l'entraînement et de la validation.
+=======
+Ne pas mélanger aléatoirement les lignes. Le benchmark recalculé utilise un découpage chronologique : entraînement jusqu'au 31 décembre 2024, validation du 1er janvier au 30 juin 2025 et test à partir du 1er juillet 2025 jusqu'à la fin des données disponibles (1er décembre 2026). Le test reste réservé à l'évaluation finale.
+>>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 Les hyperparamètres se choisissent sur validation. Le test final est utilisé une seule fois pour le classement final. Toute fenêtre contenant une cible absente ou une entrée requise manquante est exclue, plutôt que complétée à partir du futur. Une analyse complémentaire peut mesurer la robustesse sur plusieurs origines temporelles (validation glissante).
 

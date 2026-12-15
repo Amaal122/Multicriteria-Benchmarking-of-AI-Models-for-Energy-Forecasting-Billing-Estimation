@@ -123,7 +123,7 @@ Analyse du compteur agrégé `EM_VIRTUAL` à partir des données traitées à l�
 |---|---:|
 {missing}
 
-Les comparaisons de périodes doivent être lues avec leur nombre de mesures valides. À titre d’exemple, août 2025 ne contient qu’une mesure d’énergie ; son total n’est pas un mois représentatif.
+Les comparaisons de périodes doivent être lues avec leur nombre de mesures valides ; les mois incomplets ne sont pas directement comparables aux mois complets.
 
 ## Fichiers de résultats
 

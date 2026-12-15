@@ -8,7 +8,28 @@ Projet de prévision de la consommation électrique d'un compteur SINERT, de com
 
 ### Ouvrir le tableau de bord
 
+<<<<<<< HEAD
 Prérequis : Python 3.11 ou plus récent recommandé. Le dashboard utilise uniquement la bibliothèque standard de Python et ne réentraîne pas les modèles.
+=======
+## Recalculer les résultats depuis les exports bruts
+
+Placer les exports SINERT dans `SINERT_DATA_CONCENTRATOR/` (ou, comme dans le nouveau jeu, dans `SINERT_DATA_CONCENTRATOR (1)/SINERT_DATA_CONCENTRATOR/`), puis exécuter depuis la racine :
+
+```powershell
+node phase1_sinert.js
+python PHASE2_ETAPE1_TRAITEMENT\traiter_donnees.py
+python PHASE2_ETAPE2_ANALYSE\analyse_exploratoire.py
+python PHASE2_ETAPE3_VARIABLES\construire_variables.py
+python PHASE2_ETAPE4_RANDOM_FOREST\benchmark_modeles.py
+python PHASE2_ETAPE4_RANDOM_FOREST\generer_rapport_comparaison.py
+python PHASE2_ETAPE5_FACTURATION\modeliser_facture.py
+python PHASE2_ETAPE6_EVALUATION\evaluer_multicritere.py
+```
+
+La synthèse de l'étape 7 est rédigée à partir des nouveaux bilans ; le tableau de bord de l'étape 8 lit les sorties recalculées.
+
+## Démarrer le tableau de bord
+>>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 Depuis la racine du dépôt, dans PowerShell :
 
