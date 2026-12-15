@@ -64,10 +64,10 @@ Persistance, persistance saisonnière (même heure la veille), Random Forest, Ex
 
 | Cible | Modèle retenu sur validation | MAE test | RMSE test | R² test | WAPE test |
 |---|---|---:|---:|---:|---:|
-| Énergie active (kWh) | ExtraTrees | 1,624 | 2,734 | 0,933 | 8,789% |
-| Énergie réactive (kvarh) | HistGradientBoosting | 0,948 | 1,739 | 0,870 | 23,908% |
-| Puissance active maximale (kW) | HistGradientBoosting | 2,036 | 4,800 | 0,987 | 2,757% |
-| Puissance apparente maximale (kVA) | RandomForest | 2,377 | 4,848 | 0,988 | 3,042% |
+| Énergie active (kWh) | ExtraTrees | 1,327 | 2,223 | 0,953 | 7,443% |
+| Énergie réactive (kvarh) | HistGradientBoosting | 0,629 | 1,196 | 0,902 | 26,187% |
+| Puissance active maximale (kW) | HistGradientBoosting | 1,689 | 3,257 | 0,994 | 2,369% |
+| Puissance apparente maximale (kVA) | RandomForest | 2,088 | 3,579 | 0,992 | 2,752% |
 
 ## Interprétation
 

@@ -10,7 +10,6 @@ Le score combine des rangs normalisés (0 = meilleur modèle observé sur le cri
 
 | Rang | Modèle | Score global (plus bas = meilleur) | MAE facture validation (TND) | Temps moyen apprentissage (s) | Paramètres proxy |
 |---:|---|---:|---:|---:|---:|
-<<<<<<< HEAD
 | 1 | Ridge | 0,284 | 48,899 | 0,05 | 28 |
 | 2 | HistGradientBoosting | 0,368 | 79,110 | 4,04 | 6 100 |
 | 3 | LightGBM | 0,412 | 98,738 | 0,47 | 7 320 |
@@ -21,32 +20,15 @@ Le score combine des rangs normalisés (0 = meilleur modèle observé sur le cri
 | 8 | MLP | 0,611 | 426,419 | 2,45 | 3 905 |
 | 9 | Persistance_24h | 0,613 | 203,472 | 0,00 | 0 |
 | 10 | SVR_RBF_2000 | 0,670 | 133,757 | 0,44 | 49 391 |
-=======
-| 1 | HistGradientBoosting | 0,370 | 73,389 | 1,61 | 6 100 |
-| 2 | RandomForest | 0,381 | 99,499 | 20,67 | 976 978 |
-| 3 | XGBoost | 0,464 | 97,198 | 2,67 | 13 702 |
-| 4 | Persistance | 0,475 | 2,017 | 0,00 | 0 |
-| 5 | LightGBM | 0,509 | 112,027 | 1,72 | 7 320 |
-| 6 | ExtraTrees | 0,555 | 123,426 | 7,83 | 1 556 058 |
-| 7 | SVR_RBF_2000 | 0,619 | 72,856 | 0,96 | 49 657 |
-| 8 | Persistance_24h | 0,628 | 206,153 | 0,00 | 0 |
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 ### Modèle choisi par cible
 
 | Cible | Choix multicritère sur validation | Score MAE (validation) | Score test (information finale) |
 |---|---|---:|---:|
-<<<<<<< HEAD
 | Énergie active (kWh) | ExtraTrees | MAE 0,708 | MAE 1,670 ; R² 0,929 |
 | Énergie réactive (kvarh) | HistGradientBoosting | MAE 0,307 | MAE 0,966 ; R² 0,866 |
 | Puissance active maximale (kW) | Ridge | MAE 1,183 | MAE 1,801 ; R² 0,988 |
 | Puissance apparente maximale (kVA) | Ridge | MAE 1,376 | MAE 2,099 ; R² 0,986 |
-=======
-| Énergie active (kWh) | ExtraTrees | MAE 0,720 | MAE 1,624 ; R² 0,933 |
-| Énergie réactive (kvarh) | LightGBM | MAE 0,311 | MAE 0,944 ; R² 0,870 |
-| Puissance active maximale (kW) | HistGradientBoosting | MAE 1,313 | MAE 2,036 ; R² 0,987 |
-| Puissance apparente maximale (kVA) | ExtraTrees | MAE 1,824 | MAE 2,423 ; R² 0,988 |
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 ## Tableau détaillé par cible (validation)
 
@@ -114,11 +96,7 @@ Le score combine des rangs normalisés (0 = meilleur modèle observé sur le cri
 
 Le classement global retient **Ridge** avec les poids annoncés. Les meilleurs modèles ne sont pas identiques pour toutes les grandeurs ; le choix par cible est listé ci-dessus. La prévision active à 15 minutes et l’erreur de facture mensuelle mesurent des objectifs différents, ce qui explique qu’un modèle de persistance puisse mieux préserver un total mensuel.
 
-<<<<<<< HEAD
-Sur le segment test, le modèle global choisi a une MAE de facture de **76,963 TND** sur **15** mois complets comparables, avec le scénario de postes horaires publié STEG. Ce tarif est une hypothèse non contractuelle; les frais PF, K et RTI sont exclus.
-=======
-Sur le segment test, le modèle global choisi a une MAE de facture de **211,017 TND** sur **13** mois complets comparables. Ce résultat reste dans le scénario tarifaire simplifié de l’étape 5.
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
+Sur le segment test, le modèle global choisi a une MAE de facture de **78,931 TND** sur **17** mois complets comparables, avec le scénario de postes horaires publié STEG. Ce tarif est une hypothèse non contractuelle; les frais PF, K et RTI sont exclus.
 
 ## Complexité et limites
 

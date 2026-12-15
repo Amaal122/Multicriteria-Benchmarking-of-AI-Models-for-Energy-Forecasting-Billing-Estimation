@@ -25,7 +25,7 @@ SUBSCRIBED_KW=Decimal('600')
 INVOICE_MAX_KW=Decimal('358')
 INVOICE_POWER_FACTOR=Decimal('0.94')
 INVOICE_K_COEFFICIENT=Decimal('0.0200')
-COMPLETE_COVERAGE=0.95
+COMPLETE_COVERAGE=0.85
 
 def money(x):return Decimal(str(x)).quantize(Decimal('0.001'),rounding=ROUND_HALF_UP)
 def fnum(v):return '' if v is None else float(v)
@@ -187,11 +187,7 @@ Les lignes reconstituées reproduisent le montant imprimé à l’arrondi près.
 
 Le même barème **simplifié et fixe** (0,291 TND/kWh) est appliqué aux consommations actives réelles et prédites sur validation et test. Les prévisions proviennent des résultats étape 4. Les kWh mensuels sont estimés à partir des intervalles évalués ; les mois où la couverture est inférieure à {COMPLETE_COVERAGE:.0%} sont marqués insuffisants et exclus du classement d’erreur financière. La mise à l’échelle vers le mois complet suppose que les mesures manquantes ont une consommation moyenne comparable aux mesures disponibles. Les modèles se choisissent sur validation ; le test reste l’évaluation finale.
 
-<<<<<<< HEAD
 La facture de septembre 2026 sert à calibrer la formule mais **n’est pas une facture de référence utilisée pour l’évaluation**. Les intervalles de compteur du test couvrent septembre 2026, mais ne représentent pas cette pièce de facturation ; la comparaison reste une simulation simplifiée.
-=======
-La facture de septembre 2026 sert à calibrer la formule et son mois se trouve dans la période de données du nouveau jeu. Elle ne constitue toutefois pas une validation indépendante : les paramètres tarifaires ont été relevés sur cette même facture, et le scénario reste simplifié.
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 
 ### Erreur des factures mensuelles simulées
 

@@ -33,164 +33,96 @@
       "modele": "RandomForest",
       "cible": "cible_energie_active_kwh",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 10.027733700000681,
       "iterations": null,
       "parametres_appris_proxy": 1074658,
       "noeuds": 1074658,
       "feuilles": 537354,
       "taille_modele_proxy_octets": 42986320
-=======
-      "temps_entrainement_s": 20.19031189987436,
-      "parametres_appris_proxy": 1074426,
-      "noeuds": 1074426,
-      "feuilles": 537238,
-      "taille_modele_proxy_octets": 42977040
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
     },
     {
       "modele": "RandomForest",
       "cible": "cible_energie_reactive_kvarh",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 10.696843200013973,
       "iterations": null,
       "parametres_appris_proxy": 613074,
       "noeuds": 613074,
       "feuilles": 306562,
       "taille_modele_proxy_octets": 24522960
-=======
-      "temps_entrainement_s": 20.174515299964696,
-      "parametres_appris_proxy": 631028,
-      "noeuds": 631028,
-      "feuilles": 315539,
-      "taille_modele_proxy_octets": 25241120
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
     },
     {
       "modele": "RandomForest",
       "cible": "cible_puissance_active_max_kw",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 10.109643000003416,
       "iterations": null,
       "parametres_appris_proxy": 1102046,
       "noeuds": 1102046,
       "feuilles": 551048,
       "taille_modele_proxy_octets": 44081840
-=======
-      "temps_entrainement_s": 23.923518700059503,
-      "parametres_appris_proxy": 1101392,
-      "noeuds": 1101392,
-      "feuilles": 550721,
-      "taille_modele_proxy_octets": 44055680
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
     },
     {
       "modele": "RandomForest",
       "cible": "cible_puissance_apparente_max_kva",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 10.658860299998196,
       "iterations": null,
       "parametres_appris_proxy": 1101094,
       "noeuds": 1101094,
       "feuilles": 550572,
       "taille_modele_proxy_octets": 44043760
-=======
-      "temps_entrainement_s": 18.377080000005662,
-      "parametres_appris_proxy": 1101066,
-      "noeuds": 1101066,
-      "feuilles": 550558,
-      "taille_modele_proxy_octets": 44042640
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
     },
     {
       "modele": "ExtraTrees",
       "cible": "cible_energie_active_kwh",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 3.263976399990497,
       "iterations": null,
       "parametres_appris_proxy": 1725864,
       "noeuds": 1725864,
       "feuilles": 862957,
       "taille_modele_proxy_octets": 69034560
-=======
-      "temps_entrainement_s": 8.400883399881423,
-      "parametres_appris_proxy": 1726524,
-      "noeuds": 1726524,
-      "feuilles": 863287,
-      "taille_modele_proxy_octets": 69060960
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
     },
     {
       "modele": "ExtraTrees",
       "cible": "cible_energie_reactive_kvarh",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 2.662988199997926,
       "iterations": null,
       "parametres_appris_proxy": 1001024,
       "noeuds": 1001024,
       "feuilles": 500537,
       "taille_modele_proxy_octets": 40040960
-=======
-      "temps_entrainement_s": 7.091808900004253,
-      "parametres_appris_proxy": 1029648,
-      "noeuds": 1029648,
-      "feuilles": 514849,
-      "taille_modele_proxy_octets": 41185920
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
     },
     {
       "modele": "ExtraTrees",
       "cible": "cible_puissance_active_max_kw",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 3.1673532999993768,
       "iterations": null,
       "parametres_appris_proxy": 1734476,
       "noeuds": 1734476,
       "feuilles": 867263,
       "taille_modele_proxy_octets": 69379040
-=======
-      "temps_entrainement_s": 8.041195699945092,
-      "parametres_appris_proxy": 1734046,
-      "noeuds": 1734046,
-      "feuilles": 867048,
-      "taille_modele_proxy_octets": 69361840
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
     },
     {
       "modele": "ExtraTrees",
       "cible": "cible_puissance_apparente_max_kva",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 3.3609293999907095,
       "iterations": null,
       "parametres_appris_proxy": 1733816,
       "noeuds": 1733816,
       "feuilles": 866933,
       "taille_modele_proxy_octets": 69352640
-=======
-      "temps_entrainement_s": 7.805687400046736,
-      "parametres_appris_proxy": 1734014,
-      "noeuds": 1734014,
-      "feuilles": 867032,
-      "taille_modele_proxy_octets": 69360560
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
     },
     {
       "modele": "HistGradientBoosting",
       "cible": "cible_energie_active_kwh",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 13.559740900003817,
       "iterations": null,
-=======
-      "temps_entrainement_s": 1.3518103999085724,
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
       "parametres_appris_proxy": 6100,
       "noeuds": 6100,
       "feuilles": 3100,
@@ -200,12 +132,8 @@
       "modele": "HistGradientBoosting",
       "cible": "cible_energie_reactive_kvarh",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 0.9019029999908525,
       "iterations": null,
-=======
-      "temps_entrainement_s": 1.3461237999144942,
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
       "parametres_appris_proxy": 6100,
       "noeuds": 6100,
       "feuilles": 3100,
@@ -215,12 +143,8 @@
       "modele": "HistGradientBoosting",
       "cible": "cible_puissance_active_max_kw",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 0.8524008999957005,
       "iterations": null,
-=======
-      "temps_entrainement_s": 2.0874780998565257,
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
       "parametres_appris_proxy": 6100,
       "noeuds": 6100,
       "feuilles": 3100,
@@ -230,112 +154,20 @@
       "modele": "HistGradientBoosting",
       "cible": "cible_puissance_apparente_max_kva",
       "n_train": 40000,
-<<<<<<< HEAD
       "temps_entrainement_s": 0.8531018000066979,
       "iterations": null,
-=======
-      "temps_entrainement_s": 1.6733045000582933,
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
       "parametres_appris_proxy": 6100,
       "noeuds": 6100,
       "feuilles": 3100,
       "taille_modele_proxy_octets": 341600
     },
     {
-<<<<<<< HEAD
       "modele": "SVR_RBF_2000",
       "cible": "cible_energie_active_kwh",
       "n_train": 2000,
       "temps_entrainement_s": 0.38329820000217296,
       "iterations": null,
       "parametres_appris_proxy": 51631,
-=======
-      "modele": "XGBoost",
-      "cible": "cible_energie_active_kwh",
-      "n_train": 40000,
-      "temps_entrainement_s": 2.4104732999112457,
-      "parametres_appris_proxy": 13944,
-      "noeuds": 13944,
-      "feuilles": 7032,
-      "taille_modele_proxy_octets": 782298
-    },
-    {
-      "modele": "XGBoost",
-      "cible": "cible_energie_reactive_kvarh",
-      "n_train": 40000,
-      "temps_entrainement_s": 2.1583239999599755,
-      "parametres_appris_proxy": 13640,
-      "noeuds": 13640,
-      "feuilles": 6880,
-      "taille_modele_proxy_octets": 764075
-    },
-    {
-      "modele": "XGBoost",
-      "cible": "cible_puissance_active_max_kw",
-      "n_train": 40000,
-      "temps_entrainement_s": 2.710271199932322,
-      "parametres_appris_proxy": 13562,
-      "noeuds": 13562,
-      "feuilles": 6841,
-      "taille_modele_proxy_octets": 757878
-    },
-    {
-      "modele": "XGBoost",
-      "cible": "cible_puissance_apparente_max_kva",
-      "n_train": 40000,
-      "temps_entrainement_s": 3.3970276000909507,
-      "parametres_appris_proxy": 13664,
-      "noeuds": 13664,
-      "feuilles": 6892,
-      "taille_modele_proxy_octets": 764347
-    },
-    {
-      "modele": "LightGBM",
-      "cible": "cible_energie_active_kwh",
-      "n_train": 40000,
-      "temps_entrainement_s": 1.6856061001308262,
-      "parametres_appris_proxy": 7320,
-      "noeuds": 7320,
-      "feuilles": 3720,
-      "taille_modele_proxy_octets": 347117
-    },
-    {
-      "modele": "LightGBM",
-      "cible": "cible_energie_reactive_kvarh",
-      "n_train": 40000,
-      "temps_entrainement_s": 1.295149400131777,
-      "parametres_appris_proxy": 7320,
-      "noeuds": 7320,
-      "feuilles": 3720,
-      "taille_modele_proxy_octets": 348500
-    },
-    {
-      "modele": "LightGBM",
-      "cible": "cible_puissance_active_max_kw",
-      "n_train": 40000,
-      "temps_entrainement_s": 1.972954099997878,
-      "parametres_appris_proxy": 7320,
-      "noeuds": 7320,
-      "feuilles": 3720,
-      "taille_modele_proxy_octets": 343318
-    },
-    {
-      "modele": "LightGBM",
-      "cible": "cible_puissance_apparente_max_kva",
-      "n_train": 40000,
-      "temps_entrainement_s": 1.9396705999970436,
-      "parametres_appris_proxy": 7320,
-      "noeuds": 7320,
-      "feuilles": 3720,
-      "taille_modele_proxy_octets": 344219
-    },
-    {
-      "modele": "SVR_RBF_2000",
-      "cible": "cible_energie_active_kwh",
-      "n_train": 2000,
-      "temps_entrainement_s": 0.7889135999139398,
-      "parametres_appris_proxy": 52023,
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
       "noeuds": null,
       "feuilles": null,
       "taille_modele_proxy_octets": 413048
@@ -344,14 +176,9 @@
       "modele": "SVR_RBF_2000",
       "cible": "cible_energie_reactive_kvarh",
       "n_train": 2000,
-<<<<<<< HEAD
       "temps_entrainement_s": 0.4164757999969879,
       "iterations": null,
       "parametres_appris_proxy": 36343,
-=======
-      "temps_entrainement_s": 1.9282331001013517,
-      "parametres_appris_proxy": 37323,
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
       "noeuds": null,
       "feuilles": null,
       "taille_modele_proxy_octets": 290744
@@ -360,14 +187,9 @@
       "modele": "SVR_RBF_2000",
       "cible": "cible_puissance_active_max_kw",
       "n_train": 2000,
-<<<<<<< HEAD
       "temps_entrainement_s": 0.5023355000012089,
       "iterations": null,
       "parametres_appris_proxy": 54767,
-=======
-      "temps_entrainement_s": 0.5699040999170393,
-      "parametres_appris_proxy": 54263,
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
       "noeuds": null,
       "feuilles": null,
       "taille_modele_proxy_octets": 438136
@@ -376,14 +198,9 @@
       "modele": "SVR_RBF_2000",
       "cible": "cible_puissance_apparente_max_kva",
       "n_train": 2000,
-<<<<<<< HEAD
       "temps_entrainement_s": 0.4654360999993514,
       "iterations": null,
       "parametres_appris_proxy": 54823,
-=======
-      "temps_entrainement_s": 0.562140200054273,
-      "parametres_appris_proxy": 55019,
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
       "noeuds": null,
       "feuilles": null,
       "taille_modele_proxy_octets": 438584

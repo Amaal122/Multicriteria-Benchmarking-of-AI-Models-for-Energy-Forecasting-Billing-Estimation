@@ -1,10 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-// Accept an alternate local source folder without editing the processing logic.
-const defaultRoot = path.join(__dirname, 'SINERT_DATA_CONCENTRATOR');
-const alternateRoot = path.join(__dirname, 'SINERT_DATA_CONCENTRATOR (1)', 'SINERT_DATA_CONCENTRATOR');
-const root = path.resolve(process.argv[2] || process.env.SINERT_DATA_DIR || (fs.existsSync(defaultRoot) ? defaultRoot : alternateRoot));
+const root = path.join(__dirname, 'SINERT_DATA_CONCENTRATOR');
 const out = path.join(__dirname, 'PHASE1_RESULTATS');
 fs.mkdirSync(out, { recursive: true });
 
@@ -103,20 +100,11 @@ for(const [name,fn] of [['journalier',x=>x.day],['hebdomadaire',x=>{const d=new 
 }
 fs.writeFileSync(path.join(out,'serie_journaliere.csv'),'date;energie_active_kwh;energie_reactive_kvarh;puissance_pointe_kw;nombre_intervalles_valides\n'+days.map(x=>csvLine([x.day,x.energy,x.reactive,x.peak,x.n])).join('\n'),'utf8');
 
-<<<<<<< HEAD
 const validEnergy=data.filter(r=>r.energy_kwh!=null), min=validEnergy.reduce((a,b)=>b.energy_kwh<a.energy_kwh?b:a,validEnergy[0]), max=data.filter(r=>r.kw!=null).reduce((a,b)=>b.kw>a.kw?b:a,data.find(r=>r.kw!=null)), maxKva=data.reduce((value,r)=>r.kva==null?value:Math.max(value,r.kva),0);
 const means=Array.from({length:7},()=>({sum:0,n:0}));for(const r of data){if(r.energy_kwh!=null){const dow=(r.ts.getUTCDay()+6)%7;means[dow].sum+=r.energy_kwh*4;means[dow].n++;}}
 const weekday=(means[0].sum+means[1].sum+means[2].sum+means[3].sum+means[4].sum)/(means[0].n+means[1].n+means[2].n+means[3].n+means[4].n||1), weekend=(means[5].sum+means[6].sum)/(means[5].n+means[6].n||1);
 const byHour=Array.from({length:24},()=>({sum:0,n:0}));for(const r of data)if(r.energy_kwh!=null){const h=r.ts.getUTCHours();byHour[h].sum+=r.energy_kwh*4;byHour[h].n++;}
 const meansPower=validEnergy.map(r=>r.energy_kwh*4), avg=meansPower.reduce((a,b)=>a+b,0)/(meansPower.length||1), variance=meansPower.reduce((a,b)=>a+(b-avg)**2,0)/(meansPower.length||1), sd=Math.sqrt(variance), maxPower=meansPower.reduce((max,value)=>Math.max(max,value),0), threshold=Math.max(0.5,0.01*maxPower);
-=======
-const validEnergy=data.filter(r=>r.energy_kwh!=null), min=validEnergy.reduce((a,b)=>b.energy_kwh<a.energy_kwh?b:a,validEnergy[0]), max=data.filter(r=>r.kw!=null).reduce((a,b)=>b.kw>a.kw?b:a,data.find(r=>r.kw!=null));
-const maxKva=data.reduce((best,r)=>r.kva!=null&&r.kva>best?r.kva:best,0);
-const means=Array.from({length:7},()=>({sum:0,n:0}));for(const r of data){if(r.energy_kwh!=null){const dow=(r.ts.getUTCDay()+6)%7;means[dow].sum+=r.energy_kwh*4;means[dow].n++;}}
-const weekday=(means[0].sum+means[1].sum+means[2].sum+means[3].sum+means[4].sum)/(means[0].n+means[1].n+means[2].n+means[3].n+means[4].n||1), weekend=(means[5].sum+means[6].sum)/(means[5].n+means[6].n||1);
-const byHour=Array.from({length:24},()=>({sum:0,n:0}));for(const r of data)if(r.energy_kwh!=null){const h=r.ts.getUTCHours();byHour[h].sum+=r.energy_kwh*4;byHour[h].n++;}
-const meansPower=validEnergy.map(r=>r.energy_kwh*4), avg=meansPower.reduce((a,b)=>a+b,0)/(meansPower.length||1), variance=meansPower.reduce((a,b)=>a+(b-avg)**2,0)/(meansPower.length||1), sd=Math.sqrt(variance), maxMeanPower=meansPower.reduce((best,value)=>Math.max(best,value),0), threshold=Math.max(0.5,0.01*maxMeanPower);
->>>>>>> 96c3e9d74e240b341721f174c26e53988a0c67cb
 let active=[],start=null,last=null;for(const r of data){const p=r.energy_kwh==null?null:r.energy_kwh*4;if(p!=null&&p>threshold){if(!start)start=r.ts;last=r.ts;}else if(start){active.push([start,last]);start=null;}}if(start)active.push([start,last]);
 const monthly=groupBy(x=>x.day.slice(0,7));
 const seasons={Hiver:[11,0,1],Printemps:[2,3,4],Ete:[5,6,7],Automne:[8,9,10]}, seasonRows=[];
