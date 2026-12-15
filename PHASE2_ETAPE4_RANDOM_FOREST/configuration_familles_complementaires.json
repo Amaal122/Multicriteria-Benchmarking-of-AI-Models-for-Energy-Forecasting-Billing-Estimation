@@ -1,0 +1,113 @@
+{
+  "python": "3.14.3",
+  "numpy": "2.4.2",
+  "scikit_learn": "1.8.0",
+  "train_end": "2024-12-31T23:45:00",
+  "validation_end": "2025-06-30T23:45:00",
+  "test_start_exclusive": "2025-06-30T23:45:00",
+  "features": 27,
+  "targets": [
+    "cible_energie_active_kwh",
+    "cible_energie_reactive_kvarh",
+    "cible_puissance_active_max_kw",
+    "cible_puissance_apparente_max_kva"
+  ],
+  "models": {
+    "Ridge": "StandardScaler + régression linéaire régularisée L2 (alpha=1)",
+    "MLP": "StandardScaler + MLP feed-forward (64, 32), arrêt anticipé, 120 itérations max"
+  },
+  "train_sample_limits": {
+    "Ridge": 40000,
+    "MLP": 10000
+  },
+  "fit_times": [
+    {
+      "modele": "Ridge",
+      "cible": "cible_energie_active_kwh",
+      "n_train": 40000,
+      "temps_entrainement_s": 0.04227140000148211,
+      "iterations": null,
+      "parametres_appris_proxy": 28,
+      "noeuds": null,
+      "feuilles": null,
+      "taille_modele_proxy_octets": 112
+    },
+    {
+      "modele": "Ridge",
+      "cible": "cible_energie_reactive_kvarh",
+      "n_train": 40000,
+      "temps_entrainement_s": 0.030762900001718663,
+      "iterations": null,
+      "parametres_appris_proxy": 28,
+      "noeuds": null,
+      "feuilles": null,
+      "taille_modele_proxy_octets": 112
+    },
+    {
+      "modele": "Ridge",
+      "cible": "cible_puissance_active_max_kw",
+      "n_train": 40000,
+      "temps_entrainement_s": 0.05187509999086615,
+      "iterations": null,
+      "parametres_appris_proxy": 28,
+      "noeuds": null,
+      "feuilles": null,
+      "taille_modele_proxy_octets": 112
+    },
+    {
+      "modele": "Ridge",
+      "cible": "cible_puissance_apparente_max_kva",
+      "n_train": 40000,
+      "temps_entrainement_s": 0.04068530000222381,
+      "iterations": null,
+      "parametres_appris_proxy": 28,
+      "noeuds": null,
+      "feuilles": null,
+      "taille_modele_proxy_octets": 112
+    },
+    {
+      "modele": "MLP",
+      "cible": "cible_energie_active_kwh",
+      "n_train": 10000,
+      "temps_entrainement_s": 1.8275576000014553,
+      "iterations": 38,
+      "parametres_appris_proxy": 3905,
+      "noeuds": null,
+      "feuilles": null,
+      "taille_modele_proxy_octets": 15620
+    },
+    {
+      "modele": "MLP",
+      "cible": "cible_energie_reactive_kvarh",
+      "n_train": 10000,
+      "temps_entrainement_s": 2.2094609000050696,
+      "iterations": 32,
+      "parametres_appris_proxy": 3905,
+      "noeuds": null,
+      "feuilles": null,
+      "taille_modele_proxy_octets": 15620
+    },
+    {
+      "modele": "MLP",
+      "cible": "cible_puissance_active_max_kw",
+      "n_train": 10000,
+      "temps_entrainement_s": 2.935744500005967,
+      "iterations": 60,
+      "parametres_appris_proxy": 3905,
+      "noeuds": null,
+      "feuilles": null,
+      "taille_modele_proxy_octets": 15620
+    },
+    {
+      "modele": "MLP",
+      "cible": "cible_puissance_apparente_max_kva",
+      "n_train": 10000,
+      "temps_entrainement_s": 3.804218499994022,
+      "iterations": 67,
+      "parametres_appris_proxy": 3905,
+      "noeuds": null,
+      "feuilles": null,
+      "taille_modele_proxy_octets": 15620
+    }
+  ]
+}

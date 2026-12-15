@@ -36,10 +36,30 @@ def fr(x,n=3):return '—' if x is None else f'{x:,.{n}f}'.replace(',',' ').repl
 def main():
     raw=read_csv(BENCH/'metriques_tous_modeles.csv')
     configs=json.loads((BENCH/'configuration_benchmark.json').read_text(encoding='utf-8'))
-    bill=read_csv(BILL/'erreur_facture_par_modele.csv')
+    additional_metrics_path=BENCH/'metriques_familles_complementaires.csv'
+    if additional_metrics_path.exists():
+        existing_models={r['modele'] for r in raw}
+        raw.extend(
+            r for r in read_csv(additional_metrics_path)
+            if r['modele'] not in existing_models
+        )
+    additional_config_path=BENCH/'configuration_familles_complementaires.json'
+    if additional_config_path.exists():
+        additional_config=json.loads(additional_config_path.read_text(encoding='utf-8'))
+        new_models={name:params for name,params in additional_config.get('models',{}).items()
+                    if name not in configs.get('models',{})}
+        configs.setdefault('models',{}).update(new_models)
+        configs.setdefault('fit_times',[]).extend(
+            item for item in additional_config.get('fit_times',[])
+            if item.get('modele') in new_models
+        )
+    bill=read_csv(BILL/'erreur_facture_tarifs_steg.csv')
     metrics={(r['segment'],r['cible'],r['modele']):r for r in raw}
     models=sorted({r['modele'] for r in raw if r['segment']=='validation'})
-    bill_val={r['modele']:parse_float(r['MAE_facture_tnd']) for r in bill if r['segment']=='validation'}
+    selected_tariff='postes_horaires'
+    bill_val={r['modele']:parse_float(r['MAE_facture_tnd']) for r in bill if r['segment']=='validation' and r['tarif']==selected_tariff}
+    if not bill_val:
+        raise ValueError('Aucune métrique financière de validation pour le tarif postes_horaires; exécuter modeliser_facture.py.')
     train_time={};complexity={};model_bytes={}
     for r in configs.get('fit_times',[]):
         train_time.setdefault(r['modele'],[]).append(float(r['temps_entrainement_s']))
@@ -115,14 +135,14 @@ def main():
         r=metrics.get(('test',target,model),{})
         test_summary.append([TARGET_LABELS[target],model,parse_float(r.get('MAE')),parse_float(r.get('RMSE')),parse_float(r.get('R2')),parse_float(r.get('WAPE_pct'))])
     # Bill score for the model selected on validation, measured on test.
-    bill_test={r['modele']:r for r in bill if r['segment']=='test'}
+    bill_test={r['modele']:r for r in bill if r['segment']=='test' and r['tarif']==selected_tariff}
     selected_bill_test=bill_test.get(selected_global,{})
     config_models=configs.get('models',{})
 
     lines=['# Étape 6 — Évaluation multicritère des modèles','',
       '## Méthode','',
       'Le classement et les choix sont construits uniquement avec les résultats de validation. Le test n’est consulté qu’après les choix, pour présenter l’estimation finale. Les métriques de grandeurs différentes sont d’abord classées à l’intérieur de chaque cible ; leurs unités ne sont donc jamais additionnées directement.','',
-      'Le score combine des rangs normalisés (0 = meilleur modèle observé sur le critère) avec les poids suivants : MAE 18 %, RMSE 14 %, WAPE 14 %, R² 14 %, MAPE 5 %, erreur relative de pointe 15 %, erreur financière mensuelle 10 %, temps d’entraînement 5 %, proxy du nombre de paramètres appris 5 %. Pour les pics, le score utilise l’écart absolu entre les maxima prédits et réels pour les demandes active et apparente. Pour MAPE, les cibles nulles sont exclues comme au benchmark.','',
+      'Le score combine des rangs normalisés (0 = meilleur modèle observé sur le critère) avec les poids suivants : MAE 18 %, RMSE 14 %, WAPE 14 %, R² 14 %, MAPE 5 %, erreur relative de pointe 15 %, MAE de facture 10 %, temps d’entraînement 5 %, proxy du nombre de paramètres appris 5 %. Le critère financier utilise le scénario STEG publié « postes horaires » (non contractuel), choisi uniquement sur validation. Pour les pics, le score utilise l’écart absolu entre les maxima prédits et réels pour les demandes active et apparente. Pour MAPE, les cibles nulles sont exclues comme au benchmark.','',
       '## Classement global sur validation','',
       '| Rang | Modèle | Score global (plus bas = meilleur) | MAE facture validation (TND) | Temps moyen apprentissage (s) | Paramètres proxy |','|---:|---|---:|---:|---:|---:|']
     for rank,m in enumerate(overall_order,1):lines.append(f"| {rank} | {m} | {fr(overall[m],3)} | {fr(bill_val.get(m),3)} | {fr(train_time.get(m,0),2)} | {fr(complexity.get(m),0)} |")
@@ -137,10 +157,10 @@ def main():
         lines.append('')
     lines+=['## Conclusion et choix pratique','',
       f'Le classement global retient **{selected_global}** avec les poids annoncés. Les meilleurs modèles ne sont pas identiques pour toutes les grandeurs ; le choix par cible est listé ci-dessus. La prévision active à 15 minutes et l’erreur de facture mensuelle mesurent des objectifs différents, ce qui explique qu’un modèle de persistance puisse mieux préserver un total mensuel.','',
-      f"Sur le segment test, le modèle global choisi a une MAE de facture de **{fr(parse_float(selected_bill_test.get('MAE_facture_tnd')))} TND** sur **{selected_bill_test.get('mois_couverture_suffisante','—')}** mois complets comparables. Ce résultat reste dans le scénario tarifaire simplifié de l’étape 5.",'',
+      f"Sur le segment test, le modèle global choisi a une MAE de facture de **{fr(parse_float(selected_bill_test.get('MAE_facture_tnd')))} TND** sur **{selected_bill_test.get('mois_couverture_suffisante','—')}** mois complets comparables, avec le scénario de postes horaires publié STEG. Ce tarif est une hypothèse non contractuelle; les frais PF, K et RTI sont exclus.",'',
       '## Complexité et limites','',
       'Le temps moyen et le nombre de paramètres sont repris du benchmark réentraîné. Le nombre de paramètres est un proxy structurel : nombre total de nœuds pour les modèles à arbres et nombre de scalaires stockés (vecteurs de support, coefficients et standardisation) pour SVR. Il ne s’agit pas de paramètres strictement équivalents entre familles. La taille en octets du modèle est également fournie dans classement_global.csv. Configurations : 50 arbres RF/ExtraTrees, 100 itérations HistGradientBoosting, 120 arbres XGBoost/LightGBM, et échantillon d’apprentissage de 2 000 exemples pour SVR.','',
-      'Le classement dépend des pondérations de décision choisies ici ; les scores globaux sont un outil de comparaison, pas une mesure universelle. Il concerne un seul compteur agrégé, un horizon de 15 minutes et le tarif paramétrique d’une facture. Les résultats de pics sont calculés sur les amplitudes maximales de la période, non sur l’alignement exact des horodatages de pointe.','',
+      'Le classement dépend des pondérations de décision choisies ici ; les scores globaux sont un outil de comparaison, pas une mesure universelle. Il concerne un seul compteur agrégé, un horizon de 15 minutes et le scénario STEG postes horaires publié. Les résultats de pics sont calculés sur les amplitudes maximales de la période, non sur l’alignement exact des horodatages de pointe.','',
       '## Fichiers produits','',
       '- `classement_global.csv` : score multicritère global et critères par modèle.','- `classement_par_cible.csv` : rangs et métriques locales pour chaque grandeur.','- `evaluation_multicritere.py` : code Python reproductible.']
     (ROOT/'bilan_etape6.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')

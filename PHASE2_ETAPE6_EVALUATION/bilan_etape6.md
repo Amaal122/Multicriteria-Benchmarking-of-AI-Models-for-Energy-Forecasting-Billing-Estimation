@@ -4,29 +4,31 @@
 
 Le classement et les choix sont construits uniquement avec les résultats de validation. Le test n’est consulté qu’après les choix, pour présenter l’estimation finale. Les métriques de grandeurs différentes sont d’abord classées à l’intérieur de chaque cible ; leurs unités ne sont donc jamais additionnées directement.
 
-Le score combine des rangs normalisés (0 = meilleur modèle observé sur le critère) avec les poids suivants : MAE 18 %, RMSE 14 %, WAPE 14 %, R² 14 %, MAPE 5 %, erreur relative de pointe 15 %, erreur financière mensuelle 10 %, temps d’entraînement 5 %, proxy du nombre de paramètres appris 5 %. Pour les pics, le score utilise l’écart absolu entre les maxima prédits et réels pour les demandes active et apparente. Pour MAPE, les cibles nulles sont exclues comme au benchmark.
+Le score combine des rangs normalisés (0 = meilleur modèle observé sur le critère) avec les poids suivants : MAE 18 %, RMSE 14 %, WAPE 14 %, R² 14 %, MAPE 5 %, erreur relative de pointe 15 %, MAE de facture 10 %, temps d’entraînement 5 %, proxy du nombre de paramètres appris 5 %. Le critère financier utilise le scénario STEG publié « postes horaires » (non contractuel), choisi uniquement sur validation. Pour les pics, le score utilise l’écart absolu entre les maxima prédits et réels pour les demandes active et apparente. Pour MAPE, les cibles nulles sont exclues comme au benchmark.
 
 ## Classement global sur validation
 
 | Rang | Modèle | Score global (plus bas = meilleur) | MAE facture validation (TND) | Temps moyen apprentissage (s) | Paramètres proxy |
 |---:|---|---:|---:|---:|---:|
-| 1 | HistGradientBoosting | 0,370 | 73,389 | 2,84 | 6 100 |
-| 2 | RandomForest | 0,381 | 99,499 | 32,92 | 976 978 |
-| 3 | XGBoost | 0,464 | 97,198 | 3,60 | 13 702 |
-| 4 | Persistance | 0,475 | 2,017 | 0,00 | 0 |
-| 5 | LightGBM | 0,509 | 112,027 | 2,87 | 7 320 |
-| 6 | ExtraTrees | 0,555 | 123,426 | 11,36 | 1 556 058 |
-| 7 | SVR_RBF_2000 | 0,619 | 72,856 | 1,15 | 49 657 |
-| 8 | Persistance_24h | 0,628 | 206,153 | 0,00 | 0 |
+| 1 | Ridge | 0,284 | 48,899 | 0,05 | 28 |
+| 2 | HistGradientBoosting | 0,368 | 79,110 | 4,04 | 6 100 |
+| 3 | LightGBM | 0,412 | 98,738 | 0,47 | 7 320 |
+| 4 | RandomForest | 0,457 | 88,453 | 10,37 | 972 718 |
+| 5 | Persistance | 0,483 | 3,166 | 0,00 | 0 |
+| 6 | ExtraTrees | 0,538 | 107,532 | 3,11 | 1 548 795 |
+| 7 | XGBoost | 0,565 | 100,393 | 0,79 | 13 848 |
+| 8 | MLP | 0,611 | 426,419 | 2,45 | 3 905 |
+| 9 | Persistance_24h | 0,613 | 203,472 | 0,00 | 0 |
+| 10 | SVR_RBF_2000 | 0,670 | 133,757 | 0,44 | 49 391 |
 
 ### Modèle choisi par cible
 
 | Cible | Choix multicritère sur validation | Score MAE (validation) | Score test (information finale) |
 |---|---|---:|---:|
-| Énergie active (kWh) | ExtraTrees | MAE 0,720 | MAE 1,327 ; R² 0,953 |
-| Énergie réactive (kvarh) | LightGBM | MAE 0,311 | MAE 0,615 ; R² 0,906 |
-| Puissance active maximale (kW) | HistGradientBoosting | MAE 1,313 | MAE 1,689 ; R² 0,994 |
-| Puissance apparente maximale (kVA) | ExtraTrees | MAE 1,824 | MAE 2,146 ; R² 0,992 |
+| Énergie active (kWh) | ExtraTrees | MAE 0,708 | MAE 1,670 ; R² 0,929 |
+| Énergie réactive (kvarh) | HistGradientBoosting | MAE 0,307 | MAE 0,966 ; R² 0,866 |
+| Puissance active maximale (kW) | Ridge | MAE 1,183 | MAE 1,801 ; R² 0,988 |
+| Puissance apparente maximale (kVA) | Ridge | MAE 1,376 | MAE 2,099 ; R² 0,986 |
 
 ## Tableau détaillé par cible (validation)
 
@@ -34,65 +36,73 @@ Le score combine des rangs normalisés (0 = meilleur modèle observé sur le cri
 
 | Rang | Modèle | Score local | MAE | RMSE | R² | WAPE | Erreur pic abs. |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | ExtraTrees | 0,123 | 0,720 | 1,425 | 0,956 | 5,586% | 0,196% |
-| 2 | XGBoost | 0,224 | 0,737 | 1,423 | 0,957 | 5,717% | 2,565% |
-| 3 | LightGBM | 0,244 | 0,740 | 1,420 | 0,957 | 5,741% | 2,961% |
-| 4 | RandomForest | 0,266 | 0,729 | 1,430 | 0,956 | 5,651% | 0,398% |
-| 5 | HistGradientBoosting | 0,571 | 0,747 | 1,443 | 0,955 | 5,791% | 2,963% |
-| 6 | SVR_RBF_2000 | 0,714 | 0,755 | 1,497 | 0,952 | 5,854% | 20,379% |
-| 7 | Persistance | 0,857 | 1,022 | 2,129 | 0,903 | 7,927% | 0,000% |
-| 8 | Persistance_24h | 1,000 | 2,033 | 3,497 | 0,738 | 15,764% | 0,000% |
+| 1 | ExtraTrees | 0,048 | 0,708 | 1,398 | 0,958 | 5,489% | 1,886% |
+| 2 | LightGBM | 0,198 | 0,731 | 1,398 | 0,958 | 5,670% | 3,035% |
+| 3 | RandomForest | 0,255 | 0,718 | 1,408 | 0,957 | 5,572% | 3,778% |
+| 4 | HistGradientBoosting | 0,279 | 0,731 | 1,408 | 0,958 | 5,669% | 2,475% |
+| 5 | XGBoost | 0,332 | 0,732 | 1,406 | 0,958 | 5,678% | 0,463% |
+| 6 | Ridge | 0,556 | 0,762 | 1,419 | 0,957 | 5,913% | 3,920% |
+| 7 | SVR_RBF_2000 | 0,667 | 0,781 | 1,487 | 0,953 | 6,058% | 14,181% |
+| 8 | MLP | 0,786 | 0,965 | 1,657 | 0,941 | 7,485% | 0,133% |
+| 9 | Persistance | 0,880 | 1,022 | 2,129 | 0,903 | 7,927% | 0,000% |
+| 10 | Persistance_24h | 1,000 | 2,033 | 3,497 | 0,738 | 15,764% | 0,000% |
 
 ### Énergie réactive (kvarh)
 
 | Rang | Modèle | Score local | MAE | RMSE | R² | WAPE | Erreur pic abs. |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | LightGBM | 0,081 | 0,311 | 0,775 | 0,903 | 26,178% | 4,109% |
-| 2 | HistGradientBoosting | 0,145 | 0,311 | 0,783 | 0,901 | 26,159% | 2,510% |
-| 3 | XGBoost | 0,235 | 0,317 | 0,782 | 0,902 | 26,686% | 4,625% |
-| 4 | SVR_RBF_2000 | 0,466 | 0,341 | 0,819 | 0,892 | 28,698% | 25,127% |
-| 5 | RandomForest | 0,501 | 0,340 | 0,829 | 0,889 | 28,555% | 3,742% |
-| 6 | ExtraTrees | 0,714 | 0,376 | 0,868 | 0,879 | 31,608% | 3,346% |
-| 7 | Persistance | 0,857 | 0,509 | 1,321 | 0,719 | 42,782% | 0,000% |
-| 8 | Persistance_24h | 1,000 | 0,549 | 1,486 | 0,644 | 46,165% | 0,000% |
+| 1 | HistGradientBoosting | 0,000 | 0,307 | 0,774 | 0,904 | 25,766% | 6,528% |
+| 2 | LightGBM | 0,168 | 0,320 | 0,790 | 0,900 | 26,877% | 5,973% |
+| 3 | XGBoost | 0,191 | 0,323 | 0,789 | 0,900 | 27,180% | 5,673% |
+| 4 | Ridge | 0,371 | 0,369 | 0,815 | 0,893 | 31,052% | 6,129% |
+| 5 | RandomForest | 0,455 | 0,342 | 0,835 | 0,888 | 28,748% | 5,826% |
+| 6 | MLP | 0,545 | 0,382 | 0,831 | 0,889 | 32,105% | 6,592% |
+| 7 | ExtraTrees | 0,621 | 0,373 | 0,868 | 0,879 | 31,360% | 4,794% |
+| 8 | SVR_RBF_2000 | 0,761 | 0,398 | 0,875 | 0,877 | 33,434% | 15,594% |
+| 9 | Persistance | 0,889 | 0,509 | 1,321 | 0,719 | 42,782% | 0,000% |
+| 10 | Persistance_24h | 1,000 | 0,549 | 1,486 | 0,644 | 46,165% | 0,000% |
 
 ### Puissance active maximale (kW)
 
 | Rang | Modèle | Score local | MAE | RMSE | R² | WAPE | Erreur pic abs. |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | HistGradientBoosting | 0,161 | 1,313 | 2,588 | 0,991 | 2,546% | 7,346% |
-| 2 | LightGBM | 0,250 | 1,371 | 2,664 | 0,990 | 2,658% | 3,785% |
-| 3 | XGBoost | 0,348 | 1,408 | 2,782 | 0,990 | 2,731% | 3,617% |
-| 4 | RandomForest | 0,411 | 1,415 | 2,859 | 0,989 | 2,743% | 0,411% |
-| 5 | ExtraTrees | 0,527 | 1,416 | 2,903 | 0,989 | 2,746% | 0,583% |
-| 6 | Persistance | 0,710 | 4,047 | 8,569 | 0,902 | 7,849% | 0,000% |
-| 7 | SVR_RBF_2000 | 0,768 | 1,934 | 4,527 | 0,973 | 3,750% | 26,623% |
-| 8 | Persistance_24h | 0,826 | 8,148 | 14,030 | 0,736 | 15,802% | 0,000% |
+| 1 | Ridge | 0,042 | 1,183 | 2,318 | 0,993 | 2,293% | 0,509% |
+| 2 | LightGBM | 0,215 | 1,349 | 2,661 | 0,991 | 2,617% | 1,454% |
+| 3 | HistGradientBoosting | 0,347 | 1,352 | 2,688 | 0,990 | 2,622% | 3,478% |
+| 4 | XGBoost | 0,417 | 1,396 | 2,779 | 0,990 | 2,707% | 1,805% |
+| 5 | RandomForest | 0,472 | 1,432 | 2,873 | 0,989 | 2,777% | 0,946% |
+| 6 | ExtraTrees | 0,507 | 1,434 | 2,926 | 0,989 | 2,781% | 0,563% |
+| 7 | MLP | 0,676 | 2,174 | 3,428 | 0,984 | 4,217% | 0,849% |
+| 8 | Persistance | 0,733 | 4,047 | 8,569 | 0,902 | 7,849% | 0,000% |
+| 9 | SVR_RBF_2000 | 0,768 | 1,961 | 4,495 | 0,973 | 3,802% | 28,693% |
+| 10 | Persistance_24h | 0,823 | 8,148 | 14,030 | 0,736 | 15,802% | 0,000% |
 
 ### Puissance apparente maximale (kVA)
 
 | Rang | Modèle | Score local | MAE | RMSE | R² | WAPE | Erreur pic abs. |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | ExtraTrees | 0,270 | 1,824 | 3,323 | 0,984 | 3,247% | 0,200% |
-| 2 | RandomForest | 0,280 | 1,793 | 3,360 | 0,984 | 3,191% | 0,310% |
-| 3 | XGBoost | 0,316 | 1,933 | 3,211 | 0,985 | 3,441% | 3,258% |
-| 4 | HistGradientBoosting | 0,359 | 1,973 | 3,095 | 0,986 | 3,512% | 7,191% |
-| 5 | LightGBM | 0,471 | 2,120 | 3,270 | 0,985 | 3,774% | 1,900% |
-| 6 | Persistance | 0,710 | 4,344 | 9,470 | 0,873 | 7,733% | 0,000% |
-| 7 | SVR_RBF_2000 | 0,768 | 2,538 | 4,990 | 0,965 | 4,517% | 27,504% |
-| 8 | Persistance_24h | 0,826 | 8,231 | 14,430 | 0,705 | 14,650% | 0,000% |
+| 1 | Ridge | 0,146 | 1,376 | 2,584 | 0,991 | 2,448% | 0,730% |
+| 2 | XGBoost | 0,336 | 1,917 | 3,216 | 0,985 | 3,413% | 0,299% |
+| 3 | ExtraTrees | 0,339 | 1,815 | 3,337 | 0,984 | 3,230% | 0,444% |
+| 4 | RandomForest | 0,374 | 1,816 | 3,409 | 0,984 | 3,232% | 0,268% |
+| 5 | HistGradientBoosting | 0,411 | 1,998 | 3,135 | 0,986 | 3,556% | 2,573% |
+| 6 | LightGBM | 0,436 | 2,125 | 3,273 | 0,985 | 3,782% | 0,212% |
+| 7 | MLP | 0,642 | 3,446 | 4,396 | 0,973 | 6,134% | 0,020% |
+| 8 | Persistance | 0,726 | 4,344 | 9,470 | 0,873 | 7,733% | 0,000% |
+| 9 | SVR_RBF_2000 | 0,768 | 2,693 | 4,975 | 0,965 | 4,794% | 29,009% |
+| 10 | Persistance_24h | 0,823 | 8,231 | 14,430 | 0,705 | 14,650% | 0,000% |
 
 ## Conclusion et choix pratique
 
-Le classement global retient **HistGradientBoosting** avec les poids annoncés. Les meilleurs modèles ne sont pas identiques pour toutes les grandeurs ; le choix par cible est listé ci-dessus. La prévision active à 15 minutes et l’erreur de facture mensuelle mesurent des objectifs différents, ce qui explique qu’un modèle de persistance puisse mieux préserver un total mensuel.
+Le classement global retient **Ridge** avec les poids annoncés. Les meilleurs modèles ne sont pas identiques pour toutes les grandeurs ; le choix par cible est listé ci-dessus. La prévision active à 15 minutes et l’erreur de facture mensuelle mesurent des objectifs différents, ce qui explique qu’un modèle de persistance puisse mieux préserver un total mensuel.
 
-Sur le segment test, le modèle global choisi a une MAE de facture de **140,408 TND** sur **5** mois complets comparables. Ce résultat reste dans le scénario tarifaire simplifié de l’étape 5.
+Sur le segment test, le modèle global choisi a une MAE de facture de **76,963 TND** sur **15** mois complets comparables, avec le scénario de postes horaires publié STEG. Ce tarif est une hypothèse non contractuelle; les frais PF, K et RTI sont exclus.
 
 ## Complexité et limites
 
 Le temps moyen et le nombre de paramètres sont repris du benchmark réentraîné. Le nombre de paramètres est un proxy structurel : nombre total de nœuds pour les modèles à arbres et nombre de scalaires stockés (vecteurs de support, coefficients et standardisation) pour SVR. Il ne s’agit pas de paramètres strictement équivalents entre familles. La taille en octets du modèle est également fournie dans classement_global.csv. Configurations : 50 arbres RF/ExtraTrees, 100 itérations HistGradientBoosting, 120 arbres XGBoost/LightGBM, et échantillon d’apprentissage de 2 000 exemples pour SVR.
 
-Le classement dépend des pondérations de décision choisies ici ; les scores globaux sont un outil de comparaison, pas une mesure universelle. Il concerne un seul compteur agrégé, un horizon de 15 minutes et le tarif paramétrique d’une facture. Les résultats de pics sont calculés sur les amplitudes maximales de la période, non sur l’alignement exact des horodatages de pointe.
+Le classement dépend des pondérations de décision choisies ici ; les scores globaux sont un outil de comparaison, pas une mesure universelle. Il concerne un seul compteur agrégé, un horizon de 15 minutes et le scénario STEG postes horaires publié. Les résultats de pics sont calculés sur les amplitudes maximales de la période, non sur l’alignement exact des horodatages de pointe.
 
 ## Fichiers produits
 

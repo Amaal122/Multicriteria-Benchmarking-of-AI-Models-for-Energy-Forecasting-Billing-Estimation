@@ -11,5 +11,20 @@
   "cos_phi_facture": "0.94",
   "coefficient_K_facture": "0.0200",
   "regle_penalite_facteur_puissance": "non modélisée : formule absente de la facture",
-  "grille_horaires": "non modélisée : facture exemple ne détaille pas les kWh par plage"
+  "grille_horaires": "simulée séparément selon le tarif MT publié STEG; contrat et période horaire à confirmer",
+  "tarif_publie_source": "https://www.steg.com.tn/fr/page/tarifs-moyenne-tension",
+  "tarif_publie_depuis": "2022-10-01",
+  "scenario_horaire": "3 postes horaires, temps local naïf, postes tarifaires et taxes publiés hors taxes",
+  "hypothese_puissance_scenario": {
+    "subscribed_power": 600,
+    "uniforme_unit": "kVA",
+    "postes_horaires_unit": "kW",
+    "note": "Valeur 600 reprise de la facture exemple; unité contractuelle à confirmer avant usage opérationnel."
+  },
+  "exclusions_tarif_publie": [
+    "Bonification et coefficient K de la facture exemple",
+    "Contribution RTI",
+    "Pénalité ou bonification du facteur de puissance : formule contractuelle non vérifiée",
+    "Tarifs spécifiques d'irrigation et régime à quatre postes"
+  ]
 }

@@ -1,0 +1,52 @@
+{
+  "source": "STEG, Tarifs moyenne tension",
+  "source_url": "https://www.steg.com.tn/fr/page/tarifs-moyenne-tension",
+  "published_from": "2022-10-01",
+  "source_note": "Tarifs hors taxes affichés par STEG à compter du 01/10/2022. À confirmer avec le contrat et le barème en vigueur pour la période simulée.",
+  "tariffs": {
+    "uniforme": {
+      "energy_mill_per_kwh": 291,
+      "power_mill_per_kva_month": 5000
+    },
+    "postes_horaires": {
+      "energy_mill_per_kwh": {
+        "jour": 290,
+        "pointe_matin_ete": 417,
+        "pointe_soir": 377,
+        "nuit": 222
+      },
+      "power_mill_per_kw_month": 11000,
+      "applied_schedule": "three_periods"
+    }
+  },
+  "three_period_schedule": {
+    "winter_months": [10, 11, 12, 1, 2, 3],
+    "winter": {
+      "night_start": "21:30",
+      "day_start": "06:30",
+      "evening_peak_start": "17:30"
+    },
+    "summer": {
+      "night_start": "23:00",
+      "day_start": "06:30",
+      "evening_peak_start": "19:00"
+    },
+    "note": "La grille publiée comprend aussi un prix de pointe matin été (417 mill/kWh), mais le régime horaire général illustré sur la page source montre trois postes. Ce prix n'est pas appliqué dans ce scénario trois postes."
+  },
+  "taxes": {
+    "vat_rate_non_irrigation": 0.19,
+    "municipal_surtax_mill_per_kwh": 5
+  },
+  "contract_assumptions": {
+    "subscribed_power": 600,
+    "uniforme_unit": "kVA",
+    "postes_horaires_unit": "kW",
+    "note": "Valeur 600 reprise de la facture exemple; unité contractuelle à confirmer avant usage opérationnel."
+  },
+  "excluded": [
+    "Bonification et coefficient K de la facture exemple",
+    "Contribution RTI",
+    "Pénalité ou bonification du facteur de puissance : formule contractuelle non vérifiée",
+    "Tarifs spécifiques d'irrigation et régime à quatre postes"
+  ]
+}
